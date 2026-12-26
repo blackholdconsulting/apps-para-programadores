@@ -1,0 +1,16 @@
+{
+  "name": "apps-para-programadores",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ocho herramientas para programadores en español que funcionan en el navegador, sin enviar datos.",
+  "scripts": {
+    "test": "node --test pruebas/probar.mjs pruebas/seguridad.mjs",
+    "construir": "node construir.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "author": "BlackHold Consulting",
+  "license": "MIT"
+}
