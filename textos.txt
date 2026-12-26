@@ -1,0 +1,80 @@
+@cabeceras-seguridad|seguridad|Analizador de cabeceras de seguridad|Security headers en español: analiza tu web gratis
+p: Escribe la dirección de una web y te decimos qué protecciones le faltan, con una nota de A+ a F y el código para añadirlas.
+i: Escribe la dirección y pulsa Analizar. Leemos las cabeceras que cualquier navegador recibe al entrar.|Mira la nota y empieza por lo marcado como «Corregir».|Elige tu servidor, copia el código y pruébalo antes en una copia de la web.
+c: La nota suma hasta 100 puntos: 25 por la política de contenido, 20 por HTTPS obligatorio, 15 por la protección contra marcos, 15 por X-Content-Type-Options, 10 por Referrer-Policy, 10 por las cookies y 5 por Permissions-Policy. A+ es a partir de 95, A desde 85, B desde 70, C desde 55, D desde 40 y E desde 25. Sin HTTPS, la nota es F.
+g: Una buena nota no significa que la web sea segura: no mira contraseñas, programas sin actualizar ni fallos del código.|Es un método propio. Otras herramientas reparten los puntos de otra forma y pueden dar otra nota.|Si la web bloquea los análisis automáticos, puedes copiar las cabeceras desde tu navegador y pegarlas.
+@politica-csp|seguridad|Revisar y crear una política CSP|Revisar y crear una CSP online en español
+p: Encuentra errores y puntos débiles en tu Content-Security-Policy, y crea una nueva según los servicios que usa tu web.
+i: Pega tu política para ver qué falla y cómo se corrige.|O marca los servicios que usas y copia la que se genera.|Ponla primero en modo de prueba y mira los avisos de la consola.
+c: Una CSP dice al navegador de dónde puede cargar scripts, estilos e imágenes. Si alguien consigue colar un script en tu página, el navegador no lo ejecuta. La herramienta comprueba comillas, directivas repetidas o mal escritas, orígenes demasiado abiertos y las tres directivas que default-src no cubre.
+g: Una política estricta puede dejar sin funcionar un chat, un mapa o la analítica. Prueba siempre con Report-Only.|La CSP es una segunda barrera. Sigue haciendo falta limpiar los datos que muestras.|Los dominios de cada servicio pueden cambiar. Compáralos con su documentación.
+@buscar-claves|seguridad|Buscar claves y contraseñas en el código|Buscar claves y contraseñas expuestas en tu código
+p: Pega código, un archivo .env o un registro y encuentra claves antes de compartirlo. También te da una copia con las claves tapadas.
+i: Pega el texto o elige los archivos. Se leen en tu navegador.|Revisa las líneas marcadas. Las claves salen tapadas.|Copia la versión limpia si vas a pedir ayuda o abrir una incidencia.
+c: Busca los formatos propios de AWS, GitHub, GitLab, Stripe, Slack, Google, SendGrid, npm, Telegram y otros, además de claves privadas, contraseñas en direcciones de bases de datos y valores asignados a nombres como password o secret. Descarta los ejemplos y las variables de entorno.
+g: Si una clave real llegó a un repositorio, cámbiala. Borrarla del archivo no la quita del historial.|Puede haber claves con formatos que no reconoce, y avisos que no lo son.|Guarda las claves en variables de entorno o en un gestor de secretos.
+@errores-cors|arreglar|Arreglar errores de CORS|Arreglar errores de CORS: diagnóstico y solución
+p: Pega las cabeceras y averigua por qué el navegador bloquea tu petición. Te da la configuración para Express, PHP o Nginx.
+i: Abre la pestaña Red del navegador y busca la petición que falla.|Copia las cabeceras de la respuesta y, si aparece, las de OPTIONS.|Aplica la configuración en el servidor. CORS no se arregla desde el JavaScript de la página.
+c: Compara el origen de tu página con el que permite la API, comprueba si hace falta la petición previa OPTIONS y revisa métodos, cabeceras y credenciales. También detecta casos que parecen CORS y no lo son, como llamar a una API sin HTTPS o un error 500 sin cabeceras.
+g: No pongas un asterisco para salir del paso si la API usa sesión: el navegador lo rechaza.|No devuelvas cualquier origen que llegue. Compáralo con una lista.|CORS protege a quien navega. No sustituye al control de acceso de la API.
+@firma-webhooks|arreglar|Comprobar la firma de un webhook|Comprobar la firma de un webhook: Stripe y GitHub
+p: Averigua por qué no coincide la firma de un webhook de GitHub, Meta, Stripe, Shopify u otro servicio con HMAC SHA-256.
+i: Elige el servicio y pega la clave, la firma y el cuerpo.|Si no coincide, la herramienta prueba los fallos más comunes y te dice cuál es.|Copia el código de ejemplo para comprobarla bien en Node.
+c: La firma se calcula sobre los bytes exactos que envió el servicio. El fallo habitual es convertir el cuerpo a JSON y volver a escribirlo: cambia un espacio, una barra o una tilde y ya no coincide. La herramienta repite el cálculo con esas variantes para localizar la causa.
+g: Usa la clave de pruebas siempre que puedas. El cálculo se hace en tu navegador.|Compara las firmas con una función de tiempo constante, no con ===.|Guarda el identificador de cada aviso para no procesarlo dos veces.
+@analizar-registros|arreglar|Analizar registros de Apache y Nginx|Analizar logs de Apache y Nginx online
+p: Resume un registro de accesos: qué páginas dan error, quién hace más peticiones y qué intentos de ataque aparecen.
+i: Descarga el registro de accesos desde tu alojamiento.|Elige el archivo o pega unas líneas.|Empieza por los errores 5xx y por las señales en las que el servidor respondió con éxito.
+c: Agrupa las peticiones por código de estado, ruta, IP y hora. Marca las que buscan archivos .env, copias de seguridad o paneles de administración, y las que prueban inyecciones. Avisa si el servidor respondió con un 200, porque entonces sí pudo entregar algo.
+g: Los intentos de ataque son normales en cualquier web pública. Lo importante es si alguno tuvo éxito.|Las IP son datos personales. Deja activada la opción de ocultarlas si vas a compartir el resumen.|Un 200 no confirma un ataque: algunas webs responden 200 a todo.
+@revisar-env|arreglar|Revisar un archivo .env|Revisar un archivo .env y encontrar errores
+p: Encuentra variables que faltan, repetidas o mal escritas, y claves secretas que acabarían en el navegador.
+i: Pega tu .env y, si lo tienes, el .env.example.|Corrige lo marcado, empezando por las variables que faltan.|Copia el ejemplo sin valores para subirlo al repositorio.
+c: Lee el archivo línea a línea, con comillas y valores de varias líneas, y lo compara con el ejemplo. Avisa si una variable con prefijo público, como NEXT_PUBLIC_ o VITE_, parece una clave, porque ese prefijo la copia en el código que descarga cualquier visitante.
+g: Añade .env a .gitignore antes de la primera subida.|Cada programa lee los .env a su manera. Lo más seguro es usar comillas si hay espacios.|Los avisos dicen el nombre de la variable, nunca su valor.
+@huella-archivos|seguridad|Comprobar la huella de un archivo|Calcular SHA-256 de un archivo y código SRI
+p: Calcula la huella SHA-256, SHA-384 y SHA-512 de un archivo, compárala con la original y crea el código de integridad de un script.
+i: Elige el archivo descargado. No se sube a ningún sitio.|Pega la huella que publica el autor y mira si coincide.|Para un script externo, copia la etiqueta con su atributo integrity.
+c: Una huella es un resumen del contenido: si cambia un solo byte, sale otra distinta. El atributo integrity usa esa idea para que el navegador rechace un script externo que haya sido modificado.
+g: Copia la huella original desde la web del autor, no desde el mismo sitio de la descarga.|No uses integrity con scripts que se actualizan solos, porque dejarán de cargar.|La huella de un archivo no indica que sea seguro, solo que no ha cambiado.
+@datos-prueba|datos|Generador de datos de prueba españoles|Generador de datos de prueba: NIF, IBAN y más
+p: Crea hasta 10.000 personas y empresas inventadas con NIF, IBAN, CIF o matrícula bien formados, en JSON, CSV o SQL.
+i: Marca los datos que necesita tu programa.|Elige el formato y el número de filas.|Guarda la semilla para volver a generar los mismos datos.
+c: Combina nombres comunes al azar y calcula de verdad las letras y dígitos de control, para que pasen tus validaciones. Las cuentas usan la entidad 0000 y los correos el dominio example.com, que está reservado para ejemplos.
+g: Un NIF o un teléfono generado podría coincidir con uno real. No envíes mensajes ni los uses en trámites.|Sirven para probar programas, no para registrarse en servicios.|Es mejor probar con datos inventados que con una copia de tus clientes.
+@validar-listas|datos|Validar listas de NIF, CIF e IBAN|Validar una lista de NIF, CIF o IBAN a la vez
+p: Pega una columna de Excel y revisa miles de NIF, CIF, IBAN, teléfonos o CUPS de una vez, con los repetidos marcados.
+i: Copia la columna y pégala, con un dato por línea.|Elige el tipo o deja que lo detecte.|Descarga el resultado, con el dato limpio en una columna aparte.
+c: Usa las mismas funciones que nuestra librería de código para datos españoles. Compara los repetidos después de quitar espacios, puntos y guiones, así que encuentra también los que están escritos de otra forma.
+g: Comprueba que el dato está bien escrito, no que exista ni a quién pertenece.|Todo se calcula en tu equipo. Aun así, trabaja solo con datos que puedas tratar.|Un mismo número puede encajar en varios tipos. Si conoces el tipo, elígelo.
+@csv-json|datos|Convertir CSV a JSON y JSON a CSV|Convertir CSV a JSON y al revés, con coma decimal
+p: Convierte archivos de Excel en español sin perder ceros a la izquierda ni confundir los decimales.
+i: Pega los datos o elige un archivo.|Comprueba el separador y si los decimales llevan coma.|Copia o descarga el resultado.
+c: Detecta el separador, respeta comillas y saltos de línea dentro de las celdas y entiende «1.249,90». Deja como texto lo que se estropearía al convertirlo, como los códigos postales que empiezan por cero y los números de más de quince cifras.
+g: En «1.234», con la opción española, el punto son miles. Desactívala si tus decimales llevan punto.|Al crear un CSV, los textos que Excel tomaría por fórmulas llevan un apóstrofo delante.|Los objetos dentro de objetos se guardan como texto JSON en una sola celda.
+@comparar-textos|datos|Comparar dos textos|Comparar dos textos o archivos de código online
+p: Encuentra qué cambió entre dos versiones de un archivo de configuración, un contrato o un trozo de código.
+i: Pega la versión anterior y la nueva.|Mira las líneas quitadas y añadidas. Las palabras que cambian van resaltadas.|Activa «Ver solo los cambios» si el texto es largo.
+c: Busca la serie más larga de líneas que comparten los dos textos y marca el resto. Cuando una línea sustituye a otra parecida, repite la comparación palabra a palabra.
+g: Una línea que solo cambia de sitio aparece como quitada y añadida.|Los textos muy largos y muy distintos hay que compararlos por partes.|Para varios archivos a la vez, usa el control de versiones.
+@cron-espanol|escribir|Explicar expresiones cron en español|Cron en español: qué significa y cuándo se ejecuta
+p: Escribe una expresión cron y lee en español cuándo se ejecuta, con las próximas fechas.
+i: Escribe los cinco campos o elige un ejemplo.|Lee la frase y comprueba las próximas fechas.|Copia la expresión en tu servidor y revisa su zona horaria.
+c: Cada campo limita un dato: minuto, hora, día del mes, mes y día de la semana. Si limitas a la vez el día del mes y el de la semana, cron se ejecuta cuando coincide cualquiera de los dos, no solo cuando coinciden ambos.
+g: Muchos servidores usan la hora UTC: en España son una o dos horas menos.|El cambio de hora puede saltarse o repetir tareas entre las 2 y las 3 de la madrugada.|Solo admite los cinco campos clásicos, sin segundos ni símbolos especiales como L o #.
+@probar-regex|escribir|Probar expresiones regulares|Probar expresiones regulares online en español
+p: Escribe una expresión y mira al momento qué encuentra, qué captura cada grupo y cómo queda el texto al sustituir.
+i: Escribe la expresión o empieza por un ejemplo.|Pega un texto con casos que deban coincidir y casos que no.|Revisa los grupos y copia el texto con los cambios.
+c: Usa el motor de JavaScript de tu navegador, dentro de un proceso aparte. Si la expresión tarda más de un segundo y medio, se detiene: es la señal de que podría bloquear tu servidor con un texto preparado para ello.
+g: Python y PHP tienen pequeñas diferencias, por ejemplo en los grupos con nombre.|No valides un NIF o un IBAN solo con una expresión: falta comprobar su letra o dígito de control.|Evita repeticiones dentro de repeticiones, como (a+)+.
+@leer-jwt|escribir|Leer un token JWT|Leer un token JWT online sin enviarlo
+p: Mira qué contiene un token JWT, cuándo caduca y qué problemas de seguridad tiene, sin enviarlo a ningún servidor.
+i: Pega el token, con o sin la palabra Bearer.|Comprueba las fechas y los avisos.|Compara los campos con los que espera tu programa.
+c: Un JWT tiene tres partes: cabecera, contenido y firma. Las dos primeras solo están codificadas, así que cualquiera puede leerlas. La herramienta las muestra, traduce los campos estándar y avisa si falta la caducidad, si no hay firma o si parece llevar datos secretos.
+g: No comprueba la firma. Leer un token no demuestra que sea auténtico.|Un token vigente da acceso a una cuenta. No lo compartas ni lo pegues en sitios que no conoces.|No guardes contraseñas ni datos delicados en el contenido.
+@contraste-colores|escribir|Comprobar el contraste de dos colores|Comprobar contraste de colores WCAG en español
+p: Comprueba si un texto se lee bien sobre su fondo según WCAG, y consigue el tono más cercano que cumple.
+i: Escribe los dos colores o elígelos en la paleta.|Mira qué usos cumplen el nivel AA y el AAA.|Si no llega, usa el tono propuesto.
+c: Calcula la luminancia de cada color con la fórmula de WCAG 2 y las divide. El resultado va de 1 a 21. El nivel AA pide 4,5 para el texto normal y 3 para el grande, que es el de 24 píxeles o el de 18,66 en negrita.
+g: Cumplir el contraste no hace accesible toda la web. También cuentan el teclado, los textos alternativos y la estructura.|No uses solo el color para dar información.|Si el fondo es una foto, comprueba la zona más clara y la más oscura.
